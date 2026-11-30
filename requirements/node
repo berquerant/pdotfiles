@@ -1,4 +1,4 @@
-eslint@10.14.0
-typescript-language-server@6.0.2
+eslint@10.15.0
+typescript-language-server@6.1.0
 @devcontainers/cli@0.90.0
-prettier@3.9.10
+prettier@3.10.1

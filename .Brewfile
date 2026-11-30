@@ -105,7 +105,7 @@ brew "clang-format" # formatter
 
 # terraform
 brew "tfenv"
-brew "terraform-lsp"
+brew "terraform-ls"
 
 # php
 brew "composer"

@@ -1,4 +1,4 @@
 jaro_winkler -v 1.7.0
-solargraph -v 0.62.0
+solargraph -v 0.62.1
 rubocop -v 1.92.2
 rufo -v 0.18.2
