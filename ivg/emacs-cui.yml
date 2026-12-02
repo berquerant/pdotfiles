@@ -2,7 +2,7 @@ uri: https://github.com/emacs-mirror/emacs.git
 branch: master
 locald: repos/emacs-cui
 lock: locks/emacs-cui.lock
-# emacs-30.2
+# emacs-31.1
 shell:
   - "arch"
   - "--arm64e"
@@ -13,14 +13,14 @@ env:
   MAC_CFLAGS: >-
     -O2
     -I/opt/homebrew/opt/libgccjit/include
-    -I/opt/homebrew/opt/tree-sitter@0.25/include/tree_sitter
+    -I/opt/homebrew/opt/tree-sitter/include/tree_sitter
   MAC_LIBS: >-
     -L/opt/homebrew/opt/libgccjit/lib/gcc/current
-    -L/opt/homebrew/opt/tree-sitter@0.25/lib
+    -L/opt/homebrew/opt/tree-sitter/lib
   LIBRARY_PATH: >-
-    /opt/homebrew/lib:/opt/homebrew/opt/libgccjit/lib/gcc/current:/opt/homebrew/opt/tree-sitter@0.25/lib
+    /opt/homebrew/lib:/opt/homebrew/opt/libgccjit/lib/gcc/current:/opt/homebrew/opt/tree-sitter/lib
   PKG_CONFIG_PATH: >-
-    /opt/homebrew/opt/tree-sitter@0.25/lib/pkgconfig
+    /opt/homebrew/opt/tree-sitter/lib/pkgconfig
   EMACSD: "$CMACSD"
 setup:
   - brew install --build-from-source gcc
@@ -42,7 +42,7 @@ setup:
     cmigemo
     gnutls
     zlib
-    tree-sitter@0.25
+    tree-sitter
 install:
   - >-
     ls -1 |
@@ -53,8 +53,8 @@ install:
       git checkout -- "$p" | true
     done
   - |
-    sudo mkdir -p /usr/local/share /usr/local/lib /usr/local/include /usr/local/libexec
-    sudo chown -R $(whoami) /usr/local/share /usr/local/lib /usr/local/include /usr/local/libexec
+    # sudo mkdir -p /usr/local/share /usr/local/lib /usr/local/include /usr/local/libexec
+    # sudo chown -R $(whoami) /usr/local/share /usr/local/lib /usr/local/include /usr/local/libexec
   - ./autogen.sh
   - >-
     ./configure
