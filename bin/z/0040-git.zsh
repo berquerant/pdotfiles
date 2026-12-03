@@ -18,9 +18,12 @@ repo() {
 }
 
 export GIT_ITER_REPOS_ROOT="$GHQ_ROOT"
-export GIT_ITER_WORKTREE_ROOT="${GHQ_ROOT}/git-worktree"
 alias gi='git-iter'
 
 gprune() {
   git switch "$(git default-branch)" && gclean
+}
+
+gtag() {
+  git tag | semv -s "$@"
 }
