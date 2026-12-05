@@ -137,6 +137,14 @@ customManagers:
     matchStrings:
       - "AGENT_SKILLS_VERSION=(?<currentValue>v\\d+\\.\\d+\\.\\d+)"
   - customType: "regex"
+    description: "Manage ndql version"
+    fileMatch:
+      - "^.env$"
+    datasourceTemplate: "github-releases"
+    depNameTemplate: "berquerant/ndql"
+    matchStrings:
+      - "NDQL_VERSION=(?<currentValue>v\\d+\\.\\d+\\.\\d+)"
+  - customType: "regex"
     description: "Manage xc version"
     fileMatch: "^xc$"
     matchStrings:

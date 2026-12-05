@@ -15,9 +15,9 @@ This skill guides you through managing and troubleshooting applications installe
 IVG manages tools built from source or git repositories:
 * **Target Definitions**: `ivg/<target>.yml` defining repository, branch, local clone directory, build/install commands, and uninstall commands.
 * **Target Lists**:
-  * [targets/util](file:///targets/util): Core utility tools (e.g., `docker-debian-emacs`, `gomodbrowse`).
+  * [targets/util](file:///targets/util): Core utility tools (e.g., `gomodbrowse`).
   * [targets/other](file:///targets/other): Secondary applications (e.g., `meta-agent`).
-  * [targets/additional](file:///targets/additional): Additional tools (e.g., `ndql`, `mpv-settings`).
+  * [targets/additional](file:///targets/additional): Additional tools (e.g., `mpv-settings`).
 * **Locks**:
   * `ivg/locks/<target>.lock`: Pinned git commit hashes.
   * `ivg/renovate.lock`: Aggregated lock manifest inspected and maintained by Renovate.

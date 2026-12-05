@@ -513,7 +513,7 @@ bin/install-via-git-bulk.sh --retry < targets/other
 
 Install additional dependencies.
 
-Requires: additional-tools
+Requires: additional-tools, ndql
 
 ``` shell
 bin/install-via-git-bulk.sh < targets/additional
@@ -545,4 +545,16 @@ Install prerequisite tools for additional targets (noop).
 
 ``` shell
 echo noop
+```
+
+## ndql
+
+Install [ndql](https://github.com/berquerant/ndql).
+
+``` shell
+tmp="$(mktemp /usr/local/bin/ndql.XXXXXX)"
+trap 'rm -f "${tmp}"' EXIT
+gh release download "${NDQL_VERSION}" --repo berquerant/ndql --pattern "ndql_*_darwin_arm64" --output "${tmp}" --clobber
+chmod +x "${tmp}"
+mv -f "${tmp}" /usr/local/bin/ndql
 ```

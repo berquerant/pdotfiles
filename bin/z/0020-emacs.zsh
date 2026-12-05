@@ -27,10 +27,6 @@ emacs_cui() {
   etoggle "$EMACS_CUI" --init-directory="$CMACSD" "$@"
 }
 
-emacs_docker() {
-  "${DOTFILES_ROOT}/bin/docker.sh" run -it "$@" docker-debian-emacs
-}
-
 emacs_open_raw() {
   RAW=true "${DOTFILES_ROOT}/bin/emacs-open.sh" "$@"
 }
@@ -38,7 +34,6 @@ emacs_open_raw() {
 alias emacs="emacs_gui"
 alias gmacs="emacs_gui"
 alias cmacs="emacs_cui"
-alias dmacs="emacs_docker"
 alias e='lmacs'
 alias u='umacs'
 alias ee='echo | umacs'
