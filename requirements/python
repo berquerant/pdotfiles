@@ -2,5 +2,5 @@ python-lsp-black==2.0.0
 python-lsp-server==1.15.0
 python-lsp-ruff==2.3.4
 sqlfluff==4.5.0
-pyyaml==6.0.3
-lizard==1.26.0
+pyyaml==6.0.4
+lizard==1.26.1
