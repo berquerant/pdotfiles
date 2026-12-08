@@ -1,6 +1,5 @@
 #!/bin/zsh
 
-export GHQ_ROOT=$HOME/src
 export GIT_USER="$(git config user.name)"
 alias gdpull='git default-pull'
 alias gclean='git delete-merged'
@@ -17,7 +16,7 @@ repo() {
   cd "$location"
 }
 
-export GIT_ITER_REPOS_ROOT="$GHQ_ROOT"
+export GIT_ITER_REPOS_ROOT=$HOME/src
 alias gi='git-iter'
 
 gprune() {

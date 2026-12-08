@@ -155,7 +155,7 @@ For each package, determine its primary role (using Emacs docstrings `C-h P <pkg
 * **Selection & Structural Editing**: `multiple-cursors`, `expand-region`, `smartparens`, `selected`, `mwim`
 * **Editing, Formatting & Replace**: `reformatter`, `comment-dwim-2`, `ez-query-replace`, `anzu`, `whitespace`
 * **Buffer, Window & Frame**: `popwin`, `buffer-change`, `my-sticky-buffer-mode`
-* **Project & Workspace**: `projectile`, `consult-ghq`, `treemacs`
+* **Project & Workspace**: `projectile`, `my-consult-git-iter`, `treemacs`
 * **Files & Dired**: `dired`, `dired-x`, `my-open-file`, `my-path`, `goto-addr`, `browse-url`
 * **Version Control & Git**: `diff-hl`, `ediff`, `dsvn`, `git-complete`, `my-git-browse`
 * **Language Modes & Playgrounds**: `go-mode`, `rust-mode`, `python`, `ruby-mode`, `go-playground`, `rust-playground`, etc.

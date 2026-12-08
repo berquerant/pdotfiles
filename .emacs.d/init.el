@@ -411,11 +411,12 @@ regarding the asynchronous search and the arguments."
   (affe-regexp-function 'orderless-pattern-compiler)
   (affe-find-command "git ls-files --full-name"))
 
-(use-package consult-ghq
+(use-package my-consult-git-iter
+  :straight (my-consult-git-iter :type built-in)
   :after consult
   :bind
-  ("C-x c f" . consult-ghq-find)
-  ("C-x c g" . consult-ghq-grep))
+  ("C-x c f" . my-consult-git-iter-find)
+  ("C-x c g" . my-consult-git-iter-grep))
 
 (use-package consult-flycheck
   :after (consult flycheck))

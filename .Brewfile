@@ -15,7 +15,6 @@ brew "libtool"
 
 # git
 brew "git"
-brew "ghq"
 
 # emacs
 brew "libvterm"

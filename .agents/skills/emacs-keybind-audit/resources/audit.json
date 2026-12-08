@@ -43,8 +43,8 @@
     },
     {
       "name": "Project & Workspace",
-      "pattern": "^(projectile|consult-ghq|treemacs|lsp-treemacs)",
-      "description": "Project management (Projectile, ghq) and file/project tree explorer (Treemacs)"
+      "pattern": "^(projectile|my-consult-git-iter|treemacs|lsp-treemacs)",
+      "description": "Project management (Projectile, git-iter) and file/project tree explorer (Treemacs)"
     },
     {
       "name": "Files & Dired",
