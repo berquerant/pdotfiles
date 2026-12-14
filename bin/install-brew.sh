@@ -44,19 +44,8 @@ message "Install tools"
 export HOMEBREW_BUNDLE_FILE_GLOBAL="${d}/.Brewfile"
 brew bundle --global
 
-if ! which gettext >/dev/null; then
-  brew link --force gettext
-else
-  message "Already gettext linked"
-fi
-
 brew autoremove
 brew cleanup -s
-
-if [ ! -L /Library/Java/JavaVirtualMachines/openjdk.jdk ]; then
-  message "[openjdk] For the system Java wrappers to find this JDK, symlink it"
-  sudo ln -sfn /opt/homebrew/opt/openjdk/libexec/openjdk.jdk /Library/Java/JavaVirtualMachines/openjdk.jdk
-fi
 
 message "Homebrew tools installed!"
 

@@ -715,17 +715,7 @@ regarding the asynchronous search and the arguments."
     (delete-trailing-whitespace-thyristor-set (not (memq major-mode '(markdown-mode gfm-mode)))))
   (add-hook 'before-save-hook 'markdown-mode-before-save-hook)
   :custom
-  (markdown-command '("pandoc" "--from=markdown" "--to=html5" "--standalone=true" "--ascii=false"))
   (markdown-indent-on-enter 'indent-and-new-item)
-  (markdown-command-needs-filename t)
-  (markdown-content-type "application/xhtml+xml")
-  (markdown-css-paths '("https://cdn.jsdelivr.net/npm/github-markdown-css/github-markdown.min.css"))
-  (markdown-xhtml-header-content "
-<script>
-document.addEventListener('DOMContentLoaded', (event) => {
-  document.body.classList.add('markdown-body');
-});
-</script>") ; github-markdown.min.css is applied to .markdown-body
   (markdown-fontify-code-blocks-natively t))
 
 ;; spell check
@@ -926,21 +916,6 @@ document.addEventListener('DOMContentLoaded', (event) => {
 
 (use-package terraform-mode
   :hook (terraform-mode . terraform-format-on-save-mode))
-
-(use-package plantuml-mode
-  :init
-  (defun my-plantuml-local-hook ()
-    (flycheck-mode nil))
-  (defun add-plantuml-local-hook ()
-    (add-hook 'before-save-hook 'my-plantuml-local-hook nil t))
-  (add-hook 'plantuml-mode 'add-plantuml-local-hook)
-  :config
-  (setq plantuml-output-type "png")
-  :custom
-  (plantuml-indent-level 2)
-  (plantuml-executable-args '("-headless" "-theme" "toy"))
-  (plantuml-default-exec-mode 'executable)
-  (plantuml-executable-path "plantuml"))
 
 (use-package lua-mode)
 
@@ -1240,12 +1215,6 @@ document.addEventListener('DOMContentLoaded', (event) => {
   :config
   (diff-hl-mode)
   (diff-hl-flydiff-mode))
-
-(use-package thread-buffer
-  :straight (thread-buffer :host github :repo "berquerant/emacs-thread-buffer"))
-
-(use-package thread-buffer-chat
-  :straight (thread-buffer-chat :host github :repo "berquerant/emacs-thread-buffer-chat"))
 
 (use-package message-routing
   :demand t

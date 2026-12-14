@@ -1,14 +1,9 @@
 brew "go"
 brew "ruby"
 brew "direnv" # .envrc
-brew "gettext"
 brew "nkf"
-brew "openssl"
-brew "zlib"
-brew "zstd"
 brew "unar"
 brew "autoconf"
-brew "automake"
 brew "gcc"
 brew "cmake"
 brew "libtool"
@@ -19,7 +14,6 @@ brew "git"
 # emacs
 brew "libvterm"
 brew "aspell"
-brew "plantuml"
 
 # shell
 brew "bash"
@@ -39,17 +33,13 @@ brew "eza"
 brew "procs"
 brew "hexyl"
 brew "fd"
-brew "watch"
 brew "nmap"
 brew "graphviz"
-brew "wget"
 brew "tree"
 brew "pstree"
 brew "osv-scanner"
-brew "duckdb"
 brew "ollama"
 brew "leaf-markdown-viewer"
-brew "scc"
 
 # github
 brew "gh"
@@ -58,20 +48,14 @@ brew "ghalint"
 brew "zizmor"
 
 # docker
-brew "hadolint"
 brew "lazydocker"
 brew "dive"
 brew "crane"
 
-# container
-brew "lima"
-brew "colima"
-
 # kubernetes
 brew "kind"
 brew "helm"
-tap "derailed/k9s"
-brew "derailed/k9s/k9s"
+brew "k9s"
 brew "stern"
 
 # GNU tools
@@ -83,9 +67,6 @@ brew "gawk"
 brew "gnu-sed"
 brew "gnu-tar"
 brew "grep"
-brew "gzip"
-brew "pandoc"
-brew "unzip"
 brew "gnu-time"
 brew "gnupg"
 
@@ -93,8 +74,6 @@ brew "gnupg"
 
 # python
 brew "pyenv"
-brew "python-tk"
-brew "readline" # .pythonrc
 
 # rust
 brew "cargo-binstall"
@@ -107,8 +86,6 @@ brew "tfenv"
 brew "terraform-ls"
 
 # php
-brew "composer"
-brew "psysh"
 brew "php-cs-fixer" # formatter
 
 # lua
@@ -120,16 +97,11 @@ brew "stylua" # formatter
 brew "node"
 brew "pnpm"
 
-# java
-brew "openjdk"
-
 # subversion
 brew "subversion"
 
 # data transform
 brew "jq"
 brew "yq"
-brew "fx"
 brew "gron"
 brew "taplo" # formatter
-brew "dasel"

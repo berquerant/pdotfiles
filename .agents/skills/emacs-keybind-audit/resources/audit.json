@@ -58,7 +58,7 @@
     },
     {
       "name": "Language Modes & Playgrounds",
-      "pattern": "^(go-|rust-|python-|ruby-|php-|js2-|typescript-|markdown-|gfm-|yaml-|json-|dockerfile-|terraform-|plantuml-|haskell-|lua-|scala-|cc-|c\\+\\+|nxml-|web-|ascii-|go-playground|rust-playground)",
+      "pattern": "^(go-|rust-|python-|ruby-|php-|js2-|typescript-|markdown-|gfm-|yaml-|json-|dockerfile-|terraform-|haskell-|lua-|scala-|cc-|c\\+\\+|nxml-|web-|ascii-|go-playground|rust-playground)",
       "description": "Specific programming language mode commands and playground scratchpads"
     },
     {
@@ -68,7 +68,7 @@
     },
     {
       "name": "Restclient & Chat/AI",
-      "pattern": "^(restclient|thread-buffer|message-routing|ellama)",
+      "pattern": "^(restclient|message-routing)",
       "description": "HTTP REST client and chat/message buffer integrations"
     },
     {

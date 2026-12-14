@@ -94,7 +94,7 @@ All domain classifications, frequency/depth thresholds, and pattern matching rul
   "domains": [
     {
       "name": "AI & Chat",
-      "pattern": "^(ellama|gptel|chatgpt|openai)",
+      "pattern": "^(gptel|chatgpt|openai)",
       "description": "Generative AI and chat buffer operations"
     },
     {
@@ -160,7 +160,7 @@ For each package, determine its primary role (using Emacs docstrings `C-h P <pkg
 * **Version Control & Git**: `diff-hl`, `ediff`, `dsvn`, `git-complete`, `my-git-browse`
 * **Language Modes & Playgrounds**: `go-mode`, `rust-mode`, `python`, `ruby-mode`, `go-playground`, `rust-playground`, etc.
 * **Terminal & Shell**: `vterm`, `tramp`, `exec-path-from-shell`
-* **Restclient & Chat/AI**: `restclient`, `thread-buffer`, `thread-buffer-chat`, `message-routing`
+* **Restclient & Chat/AI**: `restclient`, `message-routing`
 * **Themes & Visual UI**: `modus-themes`, `solarized`, `rainbow-mode`, `which-key`, `posframe`, `diminish`
 
 Verify: Every extracted package is mapped to an intended functional domain or deliberately assigned to general defaults.

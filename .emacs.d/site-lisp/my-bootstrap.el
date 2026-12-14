@@ -184,27 +184,6 @@
     (add-hook 'buffer-change-hook f))
   (buffer-change-setup))
 
-(use-package little-async
-  :demand t
-  :commands little-async-start-process
-  :straight (emacs-little-async :host github :repo "berquerant/emacs-little-async")
-  :config
-  (defun my-open-link (arg)
-    "Open ARG as a link."
-    (little-async-start-process `("open" ,arg)
-                                :process-name "my-open-link"
-                                :buffer-name "*my-open-link*"))
-  (defun my-google-this (arg)
-    "Open ARG by google."
-    (little-async-start-process (list "open" (format "https://www.google.com/search?q=%s" arg))
-                                :process-name "my-google-this"
-                                :buffer-name "*my-google-this*"
-                                :timeout (* 10 1000)))
-  (my-macro-region-or-at-point my-open-link "open-link> ")
-  (my-macro-region-or-at-point my-google-this "google> ")
-  (bind-key "M-g 0" 'my-open-link-region-or-at-point)
-  (bind-key "M-g M-0" 'my-google-this-region-or-at-point))
-
 (use-package my-git-browse
   :demand t
   :straight (my-git-browse :type built-in)
