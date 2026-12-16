@@ -2,7 +2,6 @@
 
 export GIT_USER="$(git config user.name)"
 alias gdpull='git default-pull'
-alias gclean='git delete-merged'
 alias glis='${DOTFILES_ROOT}/bin/git-ls.sh'
 alias r='repo'
 alias glint='${DOTFILES_ROOT}/bin/ghalint.sh'
@@ -18,10 +17,6 @@ repo() {
 
 export GIT_ITER_REPOS_ROOT=$HOME/src
 alias gi='git-iter'
-
-gprune() {
-  git switch "$(git default-branch)" && gclean
-}
 
 gtag() {
   git tag | semv -s "$@"
