@@ -54,7 +54,7 @@ graph TD
         RUN_RUST --> REQ_RUST["requirements/cargo & rustup (rustfmt, clippy, rust-analyzer)"]
         RUN_PY --> REQ_PY["requirements/python (ruff, lizard, pyyaml, sqlfluff)"]
         
-        IVG --> IVG_TOOLS["Git-built Tools (meta-agent, mpv-settings)"]
+        IVG --> IVG_TOOLS["Git-built Tools (mpv-settings)"]
     end
 
     subgraph Consumers ["Target Environments & Applications"]

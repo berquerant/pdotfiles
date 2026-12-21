@@ -384,7 +384,7 @@ bin/install-via-git-bulk.sh --retry < targets/util
 
 Install prerequisite CLI tools for util targets.
 
-Requires: awkfmt, golangci-lint, uv, ip2bin, semv, mise, emacs-keybind-dump, scptdisplay
+Requires: awkfmt, golangci-lint, uv, ip2bin, semv, mise, emacs-keybind-dump, scptdisplay, git-iter-go, objdiff
 
 ## mise
 
@@ -459,11 +459,35 @@ Install awkfmt.
 ln -snvf "${DOTFILES_ROOT}/bin/awkfmt.sh" /usr/local/bin/awkfmt
 ```
 
+## git-iter-go
+
+Install [git-iter](https://github.com/berquerant/git-iter-go).
+
+``` shell
+tmp="$(mktemp /usr/local/bin/git-iter.XXXXXX)"
+trap 'rm -f "${tmp}"' EXIT
+gh release download "${GIT_ITER_VERSION}" --repo berquerant/git-iter-go --pattern "git-iter_*_darwin_arm64" --output "${tmp}" --clobber
+chmod +x "${tmp}"
+mv -f "${tmp}" /usr/local/bin/git-iter
+```
+
+## objdiff
+
+Install [objdiff](https://github.com/berquerant/k8s-object-diff-go).
+
+``` shell
+tmp="$(mktemp /usr/local/bin/objdiff.XXXXXX)"
+trap 'rm -f "${tmp}"' EXIT
+gh release download "${OBJDIFF_VERSION}" --repo berquerant/k8s-object-diff-go --pattern "objdiff_*_darwin_arm64" --output "${tmp}" --clobber
+chmod +x "${tmp}"
+mv -f "${tmp}" /usr/local/bin/objdiff
+```
+
 ## agent-skills
 
-Install skills and MCP server from [agent-skills](https://github.com/berquerant/agent-skills).
+Install skills, MCP server, and linter from [agent-skills](https://github.com/berquerant/agent-skills).
 
-Requires: agent-skills-install, agent-skills-mcp
+Requires: agent-skills-install, agent-skills-mcp, agent-skills-lint
 
 ## agent-skills-install
 
@@ -483,6 +507,18 @@ trap 'rm -f "${tmp}"' EXIT
 gh release download "${AGENT_SKILLS_VERSION}" --repo berquerant/agent-skills --pattern "agent-skills-mcp_*_darwin_arm64" --output "${tmp}" --clobber
 chmod +x "${tmp}"
 mv -f "${tmp}" /usr/local/bin/agent-skills-mcp
+```
+
+## agent-skills-lint
+
+Install linter from [agent-skills](https://github.com/berquerant/agent-skills).
+
+``` shell
+tmp="$(mktemp /usr/local/bin/agent-skills-lint.XXXXXX)"
+trap 'rm -f "${tmp}"' EXIT
+gh release download "${AGENT_SKILLS_VERSION}" --repo berquerant/agent-skills --pattern "agent-skills-lint_*_darwin_arm64" --output "${tmp}" --clobber
+chmod +x "${tmp}"
+mv -f "${tmp}" /usr/local/bin/agent-skills-lint
 ```
 
 ## other

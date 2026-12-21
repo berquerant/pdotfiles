@@ -238,6 +238,30 @@
     },
     {
       "customType": "regex",
+      "description": "Manage git-iter version",
+      "fileMatch": [
+        "^.env$"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "berquerant/git-iter-go",
+      "matchStrings": [
+        "GIT_ITER_VERSION=(?<currentValue>v\\d+\\.\\d+\\.\\d+)"
+      ]
+    },
+    {
+      "customType": "regex",
+      "description": "Manage objdiff version",
+      "fileMatch": [
+        "^.env$"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "berquerant/k8s-object-diff-go",
+      "matchStrings": [
+        "OBJDIFF_VERSION=(?<currentValue>v\\d+\\.\\d+\\.\\d+)"
+      ]
+    },
+    {
+      "customType": "regex",
       "description": "Manage xc version",
       "fileMatch": "^xc$",
       "matchStrings": [
