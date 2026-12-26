@@ -1,5 +1,8 @@
 #!/bin/zsh
 
+alias k='kubectl'
+alias kk='kubectl kustomize'
+alias kx='kubectl explain'
 alias kapi='${DOTFILES_ROOT}/bin/k8s-api.sh'
 
 kgetevent() {
