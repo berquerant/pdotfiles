@@ -1,16 +1,18 @@
 #!/bin/bash
 
 delete_cache() {
-  local -r _d="$EMACSD"
-  rm -rf "${_d}/eln-cache" "${_d}/.cache" "${_d}/elpa"
+  local -r _d="${EMACSD:?EMACSD is not set}"
+  if [ ! -d "$_d" ]; then
+    echo "EMACSD does not exist: ${_d}" >&2
+    return 1
+  fi
+  rm -rf -- "${_d}/eln-cache" "${_d}/.cache" "${_d}/elpa"
   find "$_d" -name "*.elc" -delete
   find "$_d" -name "*.eln" -delete
 }
 
 delete_straight_package() {
-  local -r _d="$EMACSD"
-  local -r _pkg="$1"
-  stride prune repo "$_pkg" --debug
+  local -r _pkg="${1:-}"
   if [ -z "$_pkg" ]; then
     stride prune repo --all
   else

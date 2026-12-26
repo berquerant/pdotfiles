@@ -9,7 +9,7 @@ export EMACS_MINIMAL_INIT="${EMACSD}/straight/repos/emacs-minimal-init"
 export EMACS_OPEN_FILE_TARGET="${TMPD}/.emacs-open-file-target"
 # for native compile driver
 # for tree-sitter
-export LIBRARY_PATH="${LIBRARY_PATH}:/opt/homebrew/lib:/opt/homebrew/opt/libgccjit/lib/gcc/current:/opt/homebrew/opt/tree-sitter@0.25/lib"
+export LIBRARY_PATH="${LIBRARY_PATH:+${LIBRARY_PATH}:}/opt/homebrew/lib:/opt/homebrew/opt/libgccjit/lib/gcc/current:/opt/homebrew/opt/tree-sitter/lib"
 
 emacs_gui() {
   if [[ -z "$1" ]]; then
@@ -39,7 +39,7 @@ alias u='umacs'
 alias ee='echo | umacs'
 alias o='${DOTFILES_ROOT}/bin/emacs-open.sh'
 alias oo='emacs_open_raw'
-alias emacs_keys='${DOTFILES_ROOT}/bin/emacs-key-conflict.sh'
+alias emacs_keys='${DOTFILES_ROOT}/bin/emacs-keybind-dump.sh'
 
 kill_emacs() {
   pkill -KILL "[eE]macs"
@@ -64,11 +64,7 @@ vterm_printf() {
 }
 
 if [[ "$INSIDE_EMACS" = 'vterm' ]] &&
-  [[ -n ${EMACS_VTERM_PATH} ]] &&
-  [[ -f ${EMACS_VTERM_PATH}/etc/emacs-vterm-bash.sh ]]; then
-  TMP_PROMPT_COMMAND=$PROMPT_COMMAND
-  TMP_PS1=$PS1
-  source ${EMACS_VTERM_PATH}/etc/emacs-vterm-bash.sh
-  PS1=$TMP_PS1
-  PROMPT_COMMAND=$TMP_PROMPT_COMMAND
+  [[ -n "${EMACS_VTERM_PATH:-}" ]] &&
+  [[ -f "${EMACS_VTERM_PATH}/etc/emacs-vterm-zsh.sh" ]]; then
+  source "${EMACS_VTERM_PATH}/etc/emacs-vterm-zsh.sh"
 fi

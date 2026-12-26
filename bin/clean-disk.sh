@@ -26,19 +26,23 @@ clean_brew() {
 
 clean_go() {
   du -sh "$(go env GOCACHE)"
-  go clean -cache -testcache
+  __run go clean -cache -testcache
 }
 
 clean_python() {
-  pyenv versions | grep -vE "${PY_VERSION}|system" | while read -r version; do
+  local -r py_ver="${PY_VERSION:?PY_VERSION is not set}"
+  pyenv versions --bare | { grep -Fxv -e "$py_ver" -e "system" || true; } | while read -r version; do
+    [ -z "$version" ] && continue
     cecho yellow "UNINSTALL python ${version}"
     __run pyenv uninstall -f "$version"
   done
   local -r venvs="${HOME}/.local/share/virtualenvs"
-  find "$venvs" -depth 1 -delete | while read -r x; do
-    du -sh "$x"
-    __run rm -rf "$x"
-  done
+  if [ -d "$venvs" ]; then
+    find "$venvs" -mindepth 1 -maxdepth 1 | while IFS= read -r x; do
+      du -sh "$x"
+      __run rm -rf -- "$x"
+    done
+  fi
   __run uv cache prune
 }
 
@@ -48,13 +52,20 @@ clean_ruby() {
 
 clean_node() {
   # clean $NPM_ROOT/_cacache
-  npm cache verify
+  __run npm cache verify
 }
 
 clean_etc() {
-  du -sh "$TMPD"
-  __run rm -rf "$TMPD"
-  mkdir -p "$TMPD"
+  local -r norm_tmpd="${TMPD:-}"
+  if [ -z "$norm_tmpd" ] || [[ "$norm_tmpd" =~ ^/+\.?/*$ ]]; then
+    echo "Invalid TMPD: ${norm_tmpd}" >&2
+    return 1
+  fi
+  if [ -d "$norm_tmpd" ]; then
+    du -sh "$norm_tmpd"
+  fi
+  __run rm -rf -- "$norm_tmpd"
+  __run mkdir -p "$norm_tmpd"
 }
 
 run() {
@@ -87,5 +98,5 @@ main() {
   done
 }
 
-set -e
+set -eo pipefail
 main "$@"

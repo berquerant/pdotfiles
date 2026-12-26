@@ -1102,6 +1102,7 @@ regarding the asynchronous search and the arguments."
   (lsp-rust-analyzer-display-parameter-hints t)
   (lsp-rust-analyzer-display-reborrow-hints t)
   (lsp-terraform-enable-logging nil)
+  (lsp-yaml-server-command '("/opt/homebrew/bin/yaml-language-server" "--stdio"))
   (lsp-yaml-format-enable nil)
   (lsp-yaml-print-width 120)
   (lsp-yaml-prose-wrap 'never)

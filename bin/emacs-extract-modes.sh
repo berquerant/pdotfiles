@@ -32,14 +32,29 @@ target="all"
 while [ $# -gt 0 ]; do
     case "$1" in
         -d|--dir)
+            if [ $# -lt 2 ]; then
+                echo "Option $1 requires an argument" >&2
+                usage >&2
+                exit 1
+            fi
             emacs_dir="$2"
             shift 2
             ;;
         -f|--format)
+            if [ $# -lt 2 ]; then
+                echo "Option $1 requires an argument" >&2
+                usage >&2
+                exit 1
+            fi
             format="$2"
             shift 2
             ;;
         -t|--target)
+            if [ $# -lt 2 ]; then
+                echo "Option $1 requires an argument" >&2
+                usage >&2
+                exit 1
+            fi
             target="$2"
             shift 2
             ;;
@@ -63,16 +78,18 @@ fi
 
 if [ "${format}" = "script" ]; then
     # Generate standalone runnable shell script
+    printf -v default_dir_q '%q' "${emacs_dir}"
     cat <<EOF
 #!/bin/bash
 # Generated Emacs mode loader script
 set -euo pipefail
 
-EMACS_DIR="\${1:-\"${emacs_dir}\"}"
+DEFAULT_EMACS_DIR=${default_dir_q}
+EMACS_DIR="\${1:-\${DEFAULT_EMACS_DIR}}"
 INIT_FILE="\${EMACS_DIR}/init.el"
 
 echo "Loading modes in Emacs batch mode..."
-emacs --batch -d "\${EMACS_DIR}" -l "\${INIT_FILE}" --eval \\
+emacs --batch --init-directory "\${EMACS_DIR}" -l "\${INIT_FILE}" --eval \\
   '$(python3 "${py_script}" --emacs-dir "${emacs_dir}" --target "${target}" --format elisp)'
 EOF
     exit 0

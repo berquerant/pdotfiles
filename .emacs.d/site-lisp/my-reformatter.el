@@ -132,7 +132,7 @@
 
 (reformatter-define my-reformatter-yaml-format
   :program "yq"
-  :args '("--prettyPrint" "'sort_keys(..)'"))
+  :args '("--prettyPrint" "sort_keys(..)"))
 
 (reformatter-define my-reformatter-json-format
   :program "jq"
@@ -144,7 +144,8 @@
 
 (reformatter-define my-reformatter-hcl-format
   :program "hclfmt"
-  :args `(,input-file))
+  :args `("-w" ,input-file)
+  :stdin nil :stdout nil :input-file (reformatter-temp-file))
 
 (provide 'my-reformatter)
 ;;; my-reformatter.el ends here

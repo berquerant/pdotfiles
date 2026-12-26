@@ -28,7 +28,7 @@
  ("emacs-idle-timer" . "8fb4c0ceaf6c57760c70e8320470a086151f7287")
  ("emacs-libvterm" . "99c1f5e76ac927825775c887c93e46036fac7327")
  ("emacs-message-routing" . "9fc29db9565f763041a00380dfca4849fab255f3")
- ("emacs-minimal-init" . "67d875deb02415e451ced8245133112d6e2e10a0")
+ ("emacs-minimal-init" . "ad6cce8773ee07fd43853e87b6efb65b76543bfd")
  ("emacs-reformatter" . "c52e91d5438b9bf16b77b4384822e254f10a6b0a")
  ("emacs-scala-mode" . "50bcafa181baec7054e27f4bca55d5f9277c6350")
  ("emacs-scroll-util" . "337ae328ea1d7b8f2a0a9e86d8adf8940e8c9f55")

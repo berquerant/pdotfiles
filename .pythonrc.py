@@ -1,5 +1,6 @@
 import json
-import os
+import shlex
+import subprocess
 from decimal import Decimal
 from enum import Enum
 from functools import wraps
@@ -176,14 +177,16 @@ class dev:
         filename = getfile(x)
         lines, start_linum = getsourcelines(x)
         if just:
-            args = ["tail", f"+{start_linum}", filename, "|", "head", "-n", len(lines), "|", *less_args]
-        else:
-            args = [*less_args, f"+{start_linum}", filename]
-        cmd = " ".join(str(x) for x in args)
-        if dry:
-            print(cmd)
+            if dry:
+                print(shlex.join(less_args))
+                return
+            subprocess.run(less_args, input="".join(lines), text=True, check=False)
             return
-        os.system(cmd)
+        args = [*less_args, f"+{start_linum}", "--", filename]
+        if dry:
+            print(shlex.join(args))
+            return
+        subprocess.run(args, check=False)
 
     @staticmethod
     @devutil.ignore_exception

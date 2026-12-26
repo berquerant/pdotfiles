@@ -10,13 +10,22 @@ select_container() {
 
 commit_container() {
   local -r container_id="$(select_container)"
-  read -r "image_name?name>"
-  # shellcheck disable=SC2154
+  if [ -z "$container_id" ]; then
+    return 1
+  fi
+  local image_name
+  read -r -p "name> " image_name
+  if [ -z "$image_name" ]; then
+    return 1
+  fi
   docker commit "$container_id" "$image_name"
 }
 
 exec_container() {
   local -r container_id="$(select_container)"
+  if [ -z "$container_id" ]; then
+    return 1
+  fi
   local args=()
   local replaced=0
   for arg in "$@"; do

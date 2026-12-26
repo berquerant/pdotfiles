@@ -105,3 +105,6 @@ brew "jq"
 brew "yq"
 brew "gron"
 brew "taplo" # formatter
+
+# yaml
+brew "yaml-language-server"

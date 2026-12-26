@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import os
 import re
+import shlex
 import sys
 from typing import Dict, List, Set
 
@@ -92,7 +93,7 @@ def generate_elisp_loader(modes: List[str]) -> str:
     """Generate Elisp code to load all given modes."""
     modes_str = " ".join(modes)
     return (
-        f"(dolist (m '({modes_str}))\n"
+        f"(dolist (m (quote ({modes_str})))\n"
         "  (condition-case err\n"
         "      (funcall m)\n"
         "    (error (message \"Failed to load mode %s: %s\" m err))))"
@@ -102,9 +103,12 @@ def generate_elisp_loader(modes: List[str]) -> str:
 def generate_shell_command(modes: List[str], init_dir: str) -> str:
     """Generate a shell command invoking Emacs or keybind-dump with the modes."""
     elisp = generate_elisp_loader(modes)
+    quoted_init_dir = shlex.quote(init_dir)
+    quoted_init_el = shlex.quote(os.path.join(init_dir, "init.el"))
+    quoted_elisp = shlex.quote(elisp)
     return (
-        f'emacs --batch -d "{init_dir}" -l "{init_dir}/init.el" --eval \\\n'
-        f"  '{elisp}'"
+        f"emacs --batch --init-directory {quoted_init_dir} -l {quoted_init_el} --eval \\\n"
+        f"  {quoted_elisp}"
     )
 
 
